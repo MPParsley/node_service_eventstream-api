@@ -65,7 +65,7 @@
               }
             }
           },
-          "Catalogus.heeftLicentie":{
+          "Catalogus.licentie":{
             "type": "object",
             "properties": {
               "@id": {
@@ -73,7 +73,7 @@
               }
             }
           },
-          "Catalogus.heeftUitgever": {
+          "Catalogus.uitgever": {
             "type": "object",
             "properties": {
               "@id": {
@@ -95,6 +95,20 @@
                 }
               }
             }
+          },
+          "Catalogus.contactinformatie": {
+            "type": "object",
+            "properties": {
+              "@type": {
+                "type": "string"
+              },
+              "Contactinfo.eMail": {
+                "type": "string"
+              }
+            }
+          },
+          "Catalogus.identificator": {
+            "type": "string"
           },
           "Catalogus.heeftDataSet": {
             "type": "array",
@@ -141,16 +155,22 @@
               }
             }
           },
-          "Dataset.contactPoint": {
+          "Dataset.contactinformatie": {
             "type": "object",
             "properties": {
               "@type": {
                 "type": "string"
               },
-              "contactPoint.eMail": {
+              "Contactinfo.eMail": {
                 "type": "string"
               }
             }
+          },
+          "Dataset.statuut": {
+            "type": "string"
+          },
+          "Dataset.identificator": {
+            "type": "string"
           },
           "Dataset.toegankelijkheid": {
             "type": "string"
@@ -288,22 +308,25 @@
             }
           },
           "tree:relation": {
-            "type": "object",
-            "properties": {
-              "@type": {
-                "type": "string"
-              },
-              "tree:node": {
-                "type": "string"
-              },
-              "tree:path": {
-                "type": "string"
-              },
-              "tree:value": {
-                "type": "string"
-              },
-              "tree:remainingItems": {
-                "type": "integer"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string"
+                },
+                "tree:node": {
+                  "type": "string"
+                },
+                "tree:path": {
+                  "type": "string"
+                },
+                "tree:value": {
+                  "type": "string"
+                },
+                "tree:remainingItems": {
+                  "type": "integer"
+                }
               }
             }
           }
